@@ -180,7 +180,7 @@
             const once=(k,f)=>{if(!fired[k]){fired[k]=true;f();}};
             const bIdx=()=>{let b=0;BEATS.forEach((v,i)=>{if(t>=v)b=i;});return b;};
             function restart(){t=0;paused=false;ended=false;shake=0;flash=0;lastLine=-1;lastChars=0;debris=[];fired={};ind.textContent='1/4';}
-            function next(){audio();if(ended){restart();return;}const b=bIdx();if(b+1<BEATS.length){t=BEATS[b+1];ind.textContent=(b+2)+'/4';}else { ended=true; parent.postMessage({type:'ironman-cutscene-ended'}, '*'); }}
+            function next(){audio();if(ended){parent.postMessage({type:'ironman-cutscene-complete'}, '*');return;}const b=bIdx();if(b+1<BEATS.length){t=BEATS[b+1];ind.textContent=(b+2)+'/4';}else { ended=true; parent.postMessage({type:'ironman-cutscene-ended'}, '*'); }}
             function prev(){const b=bIdx();if(b>0){t=BEATS[b-1];ended=false;ind.textContent=b+'/4';}else restart();}
             function update(dt){
               if(paused||ended)return;t=Math.min(DUR,t+dt);ind.textContent=(bIdx()+1)+'/4';

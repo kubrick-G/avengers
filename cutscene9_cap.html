@@ -187,7 +187,7 @@
         const bIdx=()=>{let b=0;BEATS.forEach((v,i)=>{if(t>=v)b=i;});return b;};
         function spawnSh(){for(let i=0;i<56;i++){const a=Math.random()*6.28,s=110+Math.random()*330;shards.push({x:640,y:276,vx:Math.cos(a)*s,vy:Math.sin(a)*s-110,sz:7,c:i%2?'#fef08a':'#38f27e',age:0,life:1.7});}}
         function restart(){t=0;paused=false;ended=false;shake=0;flash=0;lastLine=-1;lastChars=0;shards=[];motes=[];fired={};ind.textContent='1/4';}
-        function next(){audio();if(ended){restart();return;}const b=bIdx();if(b+1<BEATS.length){t=BEATS[b+1];ind.textContent=(b+2)+'/4';}else { ended=true; parent.postMessage({type:'ironman-cutscene-ended'}, '*'); }}
+        function next(){audio();if(ended){parent.postMessage({type:'ironman-cutscene-complete'}, '*');return;}const b=bIdx();if(b+1<BEATS.length){t=BEATS[b+1];ind.textContent=(b+2)+'/4';}else { ended=true; parent.postMessage({type:'ironman-cutscene-ended'}, '*'); }}
         function prev(){const b=bIdx();if(b>0){t=BEATS[b-1];ended=false;ind.textContent=b+'/4';}else restart();}
         function update(dt){
           if(paused||ended)return;t=Math.min(DUR,t+dt);ind.textContent=(bIdx()+1)+'/4';
@@ -196,7 +196,7 @@
           if(t>=13.8&&Math.random()<0.45)motes.push({x:Math.random()*CW,y:510,vy:-34-Math.random()*46,sz:3+Math.random()*5,c:Math.random()<0.5?'#fef08a':'#fde68a',age:0,life:2.2});
           motes.forEach(m=>{m.age+=dt;m.y+=m.vy*dt;});motes=motes.filter(m=>m.age<m.life);
           if(t>=2.6)once('sh',()=>{sfx.shatter();spawnSh();shake=20;flash=0.72;});
-          if(t>=9.65)once('tv',()=>sfx.portal());if(t>=14.45)once('ff',()=>sfx.fanfare());if(t>=DUR)ended=true;
+if(t>=9.65)once('tv',()=>sfx.portal());if(t>=14.45)once('ff',()=>sfx.fanfare());if(t>=DUR&&!ended){ended=true;parent.postMessage({type:'ironman-cutscene-ended'}, '*');}
         }
         function render(){
           ctx.save();if(shake>0.2)ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);

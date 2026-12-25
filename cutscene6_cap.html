@@ -235,7 +235,7 @@
             }
             function initScene(){go(0);}
             function restart(){paused=false;ended=false;gt=0;actFired=-1;sparks=[];go(0);}
-            function next(){audio();if(ended){restart();return;}if(idx+1<LINES.length)go(idx+1);else { ended=true; parent.postMessage({type:'ironman-cutscene-ended'}, '*'); }}
+            function next(){audio();if(ended){parent.postMessage({type:'ironman-cutscene-complete'}, '*');return;}if(idx+1<LINES.length)go(idx+1);else { ended=true; parent.postMessage({type:'ironman-cutscene-ended'}, '*'); }}
             function prev(){audio();if(idx>0){actFired=idx-2;go(idx-1);}else restart();}
             function update(dt){
               gt+=dt;if(paused||ended)return;lt+=dt;

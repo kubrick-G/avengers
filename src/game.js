@@ -817,7 +817,7 @@
 
   /* ================= RPG UPGRADE CHOICE BETWEEN ACTS ================= */
   function beginNextAct(nextActIdx) {
-    if (state.actIdx === 0 && selectedHeroId === 'ironman') {
+    if (state.actIdx === 0) {
       mode = 'ironman-cutscene';
       closeModals();
       showScreen(null);
@@ -835,7 +835,7 @@
       $('hud').classList.remove('hidden');
       loadAct(nextActIdx, 0);
     };
-    if (nextActIdx === 1 && selectedHeroId === 'ironman') {
+    if (nextActIdx === 1) {
       mode = 'ironman-cutscene';
       closeModals();
       showScreen(null);
@@ -844,7 +844,7 @@
       PIXEL_IRONMAN_CUTSCENE.startUltronConversation(enter);
       return;
     }
-    if (nextActIdx === 2 && selectedHeroId === 'ironman') {
+    if (nextActIdx === 2) {
       mode = 'ironman-cutscene';
       closeModals();
       showScreen(null);
@@ -855,7 +855,7 @@
       );
       return;
     }
-    if (nextActIdx === 3 && selectedHeroId === 'ironman') {
+    if (nextActIdx === 3) {
       mode = 'ironman-cutscene';
       closeModals();
       showScreen(null);
@@ -900,7 +900,7 @@
 
   /* ================= FINISH MATCH ================= */
   function finishMatch(win, msg) {
-    if (win && selectedHeroId === 'ironman' && !state.victoryCutscenePlayed) {
+    if (win && !state.victoryCutscenePlayed) {
       state.victoryCutscenePlayed = true;
       mode = 'ironman-cutscene';
       state.shake = 0;
