@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVENGERS RIFT — Pixel Souls (2D Pixel-Art Action RPG)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- TRUE 320×180 PIXEL-ART CANVAS (UPSCALED WITH image-rendering: pixelated) -->
+    <canvas id="game-canvas" width="640" height="360"></canvas>
+    <div id="crt-overlay" class="crt-on"></div>
+
+    <!-- ============ TITLE & HERO SELECT SCREEN ============ -->
+    <section id="screen-title" class="screen active">
+      <div class="title-top">
+        <div class="pixel-badge">MVP - RUSH · 2D PIXEL-ART ACTION RPG</div>
+        <h1 class="game-logo">AVENGERS RIFT<span>PIXEL SOULS</span></h1>
+        <p class="tagline">Solo through 3 Avengers movie realms. At Doctor Doom, an autonomous AI Partner arrives. Win with <b>Soul Tether</b> teamwork in under <b>4:30</b>.</p>
+      </div>
+
+      <div class="player-name-row">
+        <label for="player-name">RIFT RUNNER NAME</label>
+        <input id="player-name" type="text" maxlength="18" autocomplete="off" placeholder="Enter your name" />
+        <span id="player-name-error" class="player-name-error" aria-live="polite"></span>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-grid" id="hero-grid"></div>
+        <aside class="hero-detail" id="hero-detail">
+          <div class="detail-header">
+            <span class="detail-role" id="det-role">ZONING</span>
+            <h2 id="det-name">IRON MAN</h2>
+          </div>
+          <div class="detail-body">
+            <img id="det-sprite" class="pixel-portrait" alt="Hero preview" />
+            <div class="detail-stats">
+              <div class="stat-row"><span>PWR</span><div class="stat-track"><div id="stat-pwr"></div></div></div>
+              <div class="stat-row"><span>SPD</span><div class="stat-track"><div id="stat-spd"></div></div></div>
+              <div class="stat-row"><span>RNG</span><div class="stat-track"><div id="stat-rng"></div></div></div>
+              <div class="stat-row"><span>HP </span><div class="stat-track"><div id="stat-hp"></div></div></div>
+            </div>
+          </div>
+          <div class="detail-skill">
+            <span class="skill-label">SKILL [L]:</span> <b id="det-skill">UNIBEAM</b>
+          </div>
+          <p class="detail-perk" id="det-perk"></p>
+          <p class="detail-partner">AI PARTNER vs DOOM: <b id="det-partner">CAPTAIN AMERICA</b></p>
+          <div class="title-actions">
+            <button id="btn-start" class="px-btn primary">► START RIFT</button>
+            <button id="btn-design" class="px-btn ghost">? DESIGN NOTES</button>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="title-footer">
+        <span><b>WASD</b> Move</span>
+        <span><b>J / Click</b> Combo</span>
+        <span><b>K / R-Click</b> Heavy</span>
+        <span><b>L</b> Skill</span>
+        <span><b>SHIFT</b> Dash-Parry</span>
+        <span><b>Q</b> Heal</span>
+        <span><b>R</b> Nova</span>
+        <span><b>E</b> Dual Finisher</span>
+      </footer>
+    </section>
+
+    <!-- ============ TVA OPENING CUTSCENE ============ -->
+    <div id="modal-intro" class="modal hidden">
+      <div class="modal-card intro-card">
+        <div class="pixel-badge" id="intro-kicker">TVA RECOVERY SIGNAL</div>
+        <div id="intro-stage" class="intro-stage beat-0">
+          <div class="intro-rift"></div>
+          <div class="intro-restraints" aria-hidden="true">
+            <span class="intro-restraint restraint-left"></span>
+            <span class="intro-restraint restraint-right"></span>
+            <span class="intro-restraint restraint-top"></span>
+            <span class="intro-restraint restraint-bottom"></span>
+          </div>
+          <div class="intro-signal-wave" aria-hidden="true"></div>
+          <img id="intro-hero" class="intro-hero" alt="Selected Avenger" />
+          <div class="intro-signal">MOBIUS // TVA</div>
+        </div>
+        <h2 id="intro-title">THE SIGNAL</h2>
+        <p id="intro-copy" class="intro-copy"></p>
+        <p id="intro-caption" class="intro-caption"></p>
+        <button id="btn-intro-next" class="px-btn primary">CONTINUE</button>
+      </div>
+    </div>
+
+    <!-- ============ IRON MAN CUTSCENE 1 ============ -->
+    <div id="modal-ironman-cutscene" class="modal hidden">
+      <div class="modal-card wide ironman-cutscene-card">
+        <div class="pixel-badge">CUTSCENE 1 · IRON MAN</div>
+        <div class="ironman-cutscene-frame">
+          <iframe id="ironman-cutscene-frame" src="cutscene1_ironman.html" title="Iron Man Cutscene 1"></iframe>
+        </div>
+        <div class="ironman-cutscene-actions">
+          <button id="btn-ironman-next" class="px-btn primary">ENTER ACT 1 · LOKI</button>
+          <button id="btn-ironman-skip" class="px-btn ghost">SKIP CUTSCENE</button>
+        </div>
+        <div class="ironman-cutscene-hint">Use the HD scene controls above · ESC skips to Act 1</div>
+      </div>
+    </div>
+
+    <!-- ============ IN-GAME PIXEL HUD ============ -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <!-- PLAYER PANEL -->
+        <div class="hud-box hud-player">
+          <div class="hud-name-row">
+            <img id="hud-hero-ico" class="hud-ico" alt="" />
+            <div>
+              <div class="hud-name" id="hud-hero-name">IRON MAN</div>
+              <div class="hud-lv">LV <span id="hud-lv">1</span> · <span id="hud-xp-txt">0/40 XP</span></div>
+            </div>
+          </div>
+          <div class="bar hp-bar"><div id="hud-hp-fill" class="fill"></div><span id="hud-hp-txt">105/105</span></div>
+          <div class="bar-mini-row">
+            <div class="bar soul-bar"><div id="hud-soul-fill" class="fill"></div><span>SOUL</span></div>
+            <div class="bar xp-bar"><div id="hud-xp-fill" class="fill"></div></div>
+          </div>
+        </div>
+
+        <!-- CENTER CLOCK & ACT -->
+        <div class="hud-center">
+          <div class="hud-act" id="hud-act">ACT 1 · NEW YORK</div>
+          <div class="hud-clock" id="hud-clock">04:30</div>
+          <div class="hud-mode solo" id="hud-mode">SOLO</div>
+        </div>
+
+        <!-- BOSS / WAVE PANEL -->
+        <div class="hud-box hud-enemy">
+          <div class="hud-enemy-top">
+            <span id="hud-wave">WAVE 1/2</span>
+            <span id="hud-score">0 PTS</span>
+          </div>
+          <div class="hud-boss-name" id="hud-boss-name">CHITAURI RAID</div>
+          <div class="bar boss-bar"><div id="hud-boss-fill" class="fill"></div><span id="hud-boss-txt">3 LEFT</span></div>
+          <div class="hud-sub-right" id="hud-aegis-badge"></div>
+        </div>
+      </div>
+
+      <!-- ACT 4 AI PARTNER BAR (HIDDEN IN ACTS 1-3!) -->
+      <div id="hud-partner" class="hud-partner hidden">
+        <img id="hud-partner-ico" class="hud-ico" alt="" />
+        <div class="partner-info">
+          <div class="partner-title">
+            <span id="hud-partner-name">AI CAP</span>
+            <span class="ai-intent" id="hud-ai-intent">FLANKING</span>
+          </div>
+          <div class="bar partner-hp"><div id="hud-partner-hp" class="fill"></div></div>
+          <div class="bar sync-bar"><div id="hud-sync-fill" class="fill"></div><span id="hud-sync-txt">SYNC 0%</span></div>
+        </div>
+      </div>
+
+      <!-- COMPACT TOP-RIGHT UTILITY BUTTONS -->
+      <div class="hud-tools">
+        <button id="btn-mute" class="icon-btn" title="Toggle Chiptune Audio">SFX</button>
+        <button id="btn-crt" class="icon-btn" title="Toggle CRT Scanlines">CRT</button>
+        <button id="btn-pause" class="icon-btn" title="Pause / Live Demo Jump">❚❚</button>
+      </div>
+
+      <!-- WAVE / EVENT BANNER -->
+      <div id="wave-banner" class="wave-banner hidden">
+        <div class="wb-kicker" id="wb-kicker">THE AVENGERS · SOLO</div>
+        <div class="wb-title" id="wb-title">CHITAURI RAID</div>
+      </div>
+
+      <!-- ACTION HINT STRIP (AUTO-FADES ONCE LEARNED) -->
+      <div id="hud-strip" class="hud-strip">
+        <span id="chip-skill"><b>L</b> SKILL</span>
+        <span id="chip-dash"><b>SHIFT</b> PARRY</span>
+        <span id="chip-heal"><b>Q</b> HEAL 50</span>
+        <span id="chip-nova"><b>R</b> NOVA 100</span>
+        <span id="chip-sync" class="sync-chip hidden"><b>E</b> DUAL FINISHER!</span>
+      </div>
+
+      <!-- QUICK ONBOARDING TOAST (20-SECOND CLARITY) -->
+      <div id="hud-tip" class="hud-tip">WASD Move · J/Click Strike · Dash (SHIFT) on golden <b>!</b> for RIFT BREAK</div>
+    </div>
+
+    <!-- ============ BETWEEN-ACT RPG UPGRADE MODAL ============ -->
+    <div id="modal-upgrade" class="modal hidden">
+      <div class="modal-card upgrade-card">
+        <div class="pixel-badge" id="upg-badge">ACT CLEAR · LEVEL UP!</div>
+        <h2 id="upg-title">CHOOSE 1 UPGRADE</h2>
+        <p class="modal-sub">Every power has a tradeoff — pick for the next movie realm!</p>
+        <div class="upgrade-grid" id="upgrade-grid"></div>
+      </div>
+    </div>
+
+    <!-- ============ PAUSE + LIVE DEMO QUICK JUMP ============ -->
+    <div id="modal-pause" class="modal hidden">
+      <div class="modal-card">
+        <div class="pixel-badge">PAUSED · LIVE DEMO TOOLS</div>
+        <h2>RIFT PAUSED</h2>
+        <div class="jump-grid">
+          <button class="px-btn sm" data-jump="1">ACT 1: LOKI</button>
+          <button class="px-btn sm" data-jump="2">ACT 2: ULTRON</button>
+          <button class="px-btn sm" data-jump="3">ACT 3: THANOS</button>
+          <button class="px-btn sm accent" data-jump="4">ACT 4: DOOM + AI</button>
+        </div>
+        <div class="pause-actions">
+          <button id="btn-resume" class="px-btn primary">► RESUME</button>
+          <button id="btn-restart" class="px-btn ghost">↻ RESTART</button>
+          <button id="btn-home" class="px-btn ghost">⌂ HEROES</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DESIGN ANSWERS RUBRIC MODAL ============ -->
+    <div id="modal-design" class="modal hidden">
+      <div class="modal-card wide">
+        <div class="pixel-badge">MVP - RUSH · DESIGN ANSWERS</div>
+        <h2>HOW PIXEL SOULS WORKS</h2>
+        <div class="design-grid" id="design-grid"></div>
+        <button id="btn-design-close" class="px-btn primary">CLOSE</button>
+      </div>
+    </div>
+
+    <!-- ============ VICTORY / DEFEAT END SCREEN ============ -->
+    <section id="screen-end" class="screen">
+      <div class="end-card">
+        <div class="pixel-badge" id="end-badge">MULTIVERSE SAVED</div>
+        <h1 id="end-title">VICTORY!</h1>
+        <p id="end-sub" class="end-sub">Doctor Doom shattered through Soul Tether teamwork.</p>
+        <div class="end-stats">
+          <div><span>RANK</span><b id="end-rank" class="rank-s">S</b></div>
+          <div><span>TIME</span><b id="end-time">02:41</b></div>
+          <div><span>SCORE</span><b id="end-score">4200</b></div>
+          <div><span>PARRIES</span><b id="end-parries">6</b></div>
+        </div>
+        <div class="end-actions">
+          <button id="btn-again" class="px-btn primary">► PLAY AGAIN</button>
+          <button id="btn-end-heroes" class="px-btn ghost">⌂ CHANGE HERO</button>
+          <button id="btn-end-design" class="px-btn ghost">? DESIGN NOTES</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="src/data.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/ai.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/ironman_cutscene.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
